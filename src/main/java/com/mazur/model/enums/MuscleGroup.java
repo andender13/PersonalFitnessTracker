@@ -1,7 +1,4 @@
-package com.mazur.model;
-
-import com.mazur.ui.UI;
-import com.mazur.utility.InputUtility;
+package com.mazur.model.enums;
 
 public enum MuscleType {
     ARMS,
@@ -13,5 +10,4 @@ public enum MuscleType {
     BICEPS,
     SHOULDERS,
     ABS;
-
 }
