@@ -1,6 +1,6 @@
 package com.mazur.model.enums;
 
-public enum MuscleType {
+public enum MuscleGroup {
     ARMS,
     LEGS,
     FULL_BODY,

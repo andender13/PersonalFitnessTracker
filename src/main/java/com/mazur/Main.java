@@ -1,51 +1,39 @@
 package com.mazur;
 
-import com.mazur.model.Workout;
+import com.mazur.controller.AppController;
+import com.mazur.controller.ExerciseController;
+import com.mazur.controller.WorkoutController;
+import com.mazur.database.ConnectionFactory;
+import com.mazur.repository.ExerciseRepository;
+import com.mazur.repository.WorkoutRepository;
+import com.mazur.repository.repository_impl.JDBCExerciseRepository;
+import com.mazur.repository.repository_impl.JDBCWorkoutRepository;
+import com.mazur.service.ExerciseService;
 import com.mazur.service.WorkoutService;
-import com.mazur.ui.UI;
+import com.mazur.ui.ConsoleUI;
 import com.mazur.utility.InputUtility;
 
 
 public class Main {
-    private static final InputUtility inputUtility = new InputUtility();
-    private static final WorkoutService workoutService = new WorkoutService();
 
-    static void main() {
-        boolean isEnded = false;
-        while (!isEnded) {
-            UI.printMainMenu();
-            int choice = inputUtility.getInt();
-            switch (choice) {
-                case 1: {
-                    Workout workout = workoutService.createWorkout();
-                    workoutService.handleWorkout(workout);
-                    break;
-                }
-                case 2: {
-                    break;
-                }
-                case 3: {
-                    break;
-                }
-                case 4: {
-                    break;
-                }
-                case 5: {
-                    break;
-                }
-                case 6: {
-                    break;
-                }
-                case 0: {
-                    isEnded = true;
-                    System.out.println("Ending the program...");
-                    break;
-                }
-                default:
-                    System.err.println("Incorrect number!Try again");
-                    break;
-            }
-        }
+
+    public static void main(String[] args) {
+        InputUtility inputUtility = new InputUtility();
+        ConsoleUI consoleUI = new ConsoleUI();
+
+        ConnectionFactory connectionFactory = new ConnectionFactory();
+
+        ExerciseRepository exerciseRepository = new JDBCExerciseRepository(connectionFactory);
+        WorkoutRepository workoutRepository = new JDBCWorkoutRepository(connectionFactory);
+
+        ExerciseService exerciseService = new ExerciseService(exerciseRepository);
+        WorkoutService workoutService = new WorkoutService(workoutRepository);
+
+        WorkoutController workoutController = new WorkoutController(workoutService, exerciseService, consoleUI, inputUtility);
+        ExerciseController exerciseController = new ExerciseController(exerciseService, consoleUI, inputUtility);
+        AppController appController = new AppController(exerciseController, workoutController, inputUtility, consoleUI);
+
+        appController.run();
     }
 }
 

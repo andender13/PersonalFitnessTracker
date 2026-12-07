@@ -5,31 +5,29 @@ import java.util.List;
 
 public class WorkoutExercise {
     private long id;
-    private Exercise exercise;
+    private final Exercise exercise;
     private List<ExerciseSet> sets = new ArrayList<>();
+
+    public WorkoutExercise(long id, Exercise exercise) {
+        this.id = id;
+        this.exercise = exercise;
+    }
+
+
+    public WorkoutExercise(Exercise exercise) {
+        this.exercise = exercise;
+    }
 
     public long getId() {
         return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
     }
 
     public Exercise getExercise() {
         return exercise;
     }
 
-    public void setExercise(Exercise exercise) {
-        this.exercise = exercise;
-    }
-
     public List<ExerciseSet> getSets() {
-        return sets;
-    }
-
-    public void setSets(List<ExerciseSet> sets) {
-        this.sets = sets;
+        return List.copyOf(sets);
     }
 
     @Override
@@ -39,5 +37,9 @@ public class WorkoutExercise {
                 ", exercise=" + exercise +
                 ", sets=" + sets +
                 '}';
+    }
+
+    public void addSet(ExerciseSet set) {
+        sets.add(set);
     }
 }

@@ -1,41 +1,39 @@
 package com.mazur.model;
 
+import com.mazur.model.enums.MuscleGroup;
+import com.mazur.model.enums.TrackingType;
+
 public class Exercise {
-    private long id;
-    private String name;
-    private MuscleType muscleType;
-    private TrackingType trackingType;
+    private final long id;
+    private final String name;
+    private final MuscleGroup muscleGroup;
+    private final TrackingType trackingType;
+
+    public Exercise(String name, MuscleGroup muscleGroup, TrackingType trackingType) {
+        this(0, name, muscleGroup, trackingType);
+    }
+
+    public Exercise(long id, String name, MuscleGroup muscleGroup, TrackingType trackingType) {
+        this.id = id;
+        this.name = name;
+        this.muscleGroup = muscleGroup;
+        this.trackingType = trackingType;
+    }
 
     public long getId() {
         return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public MuscleType getMuscleType() {
-        return muscleType;
-    }
-
-    public void setMuscleType(MuscleType muscleType) {
-        this.muscleType = muscleType;
+    public MuscleGroup getMuscleGroup() {
+        return muscleGroup;
     }
 
     public TrackingType getTrackingType() {
         return trackingType;
-    }
-
-    public void setTrackingType(TrackingType trackingType) {
-        this.trackingType = trackingType;
     }
 
     @Override
@@ -43,7 +41,7 @@ public class Exercise {
         return "Exercise{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", muscleType=" + muscleType +
+                ", muscleType=" + muscleGroup +
                 ", trackingType=" + trackingType +
                 '}';
     }

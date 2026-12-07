@@ -1,19 +1,28 @@
 package com.mazur.model;
 
+import com.mazur.model.enums.WorkoutStatus;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Workout {
-    private long id;
-    private String comment;
+    private  long id;
+    private String comment = "";
     private LocalDateTime startedAt = LocalDateTime.now();
     private LocalDateTime finishedAt;
-    private List<WorkoutExercise> workoutExercises = new ArrayList<>();
+    private final List<WorkoutExercise> workoutExercises = new ArrayList<>();
     private WorkoutStatus status = WorkoutStatus.IN_PROGRESS;
 
-    public Workout(long id) {
+    public Workout(long id, String comment, LocalDateTime startedAt, LocalDateTime finishedAt, WorkoutStatus status) {
         this.id = id;
+        this.comment = comment;
+        this.startedAt = startedAt;
+        this.finishedAt = finishedAt;
+        this.status = status;
+    }
+
+    public Workout() {
     }
 
     public void completeWorkout() {
@@ -45,7 +54,7 @@ public class Workout {
     }
 
     public List<WorkoutExercise> getWorkoutExercises() {
-        return workoutExercises;
+        return List.copyOf(workoutExercises);
     }
 
     public WorkoutStatus getStatus() {
@@ -62,5 +71,9 @@ public class Workout {
                 ", workoutExercises=" + workoutExercises +
                 ", status=" + status +
                 '}';
+    }
+
+    public void addWorkoutExercise(WorkoutExercise workoutExercise) {
+        workoutExercises.add(workoutExercise);
     }
 }

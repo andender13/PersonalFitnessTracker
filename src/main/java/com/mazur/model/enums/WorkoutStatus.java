@@ -1,6 +1,6 @@
-package com.mazur.model;
+package com.mazur.model.enums;
 
 public enum WorkoutStatus {
-    COMPLETED,
-    IN_PROGRESS
+    IN_PROGRESS,
+    COMPLETED
 }

@@ -1,30 +1,30 @@
 package com.mazur.ui;
 
+import com.mazur.model.Exercise;
+import com.mazur.model.ExerciseSet;
 import com.mazur.model.Workout;
 import com.mazur.model.WorkoutExercise;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-public class UI {
-    public static void printMainMenu() {
+public class ConsoleUI {
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+    public void printMainMenu() {
         System.out.print("""
                 ========================================
                              FITNESS TRACKER
                 ========================================
                 1. Add new workout
                 2. Workout history
-                3. Exercise management
-                4. Statistics
-                5. Personal records
-                6. Settings
                 
                 0. Exit
                 ========================================
-                Choose option:
-                """);
+                Choose option:""");
     }
 
-    public static void printWorkoutCreationMenu() {
+    public void printWorkoutCreationMenu() {
         System.out.print("""
                 ========================================
                              CREATE WORKOUT
@@ -35,11 +35,10 @@ public class UI {
                 
                 0.Exit
                 ========================================
-                Choose option:
-                """);
+                Choose option:""");
     }
 
-    public static void printChooseMuscleType() {
+    public void printChooseMuscleType() {
         System.out.print("""
                 ========================================
                 1.Arms
@@ -51,17 +50,80 @@ public class UI {
                 7.Shoulders
                 8.Abs
                 9.Fullbody
-                ========================================
-                """);
+                ========================================""");
     }
 
-    public static void printAvailableExercises(Workout workout) {
-        System.out.println("=========Choose the exercise============");
+    public void printAvailableExercisesInWorkout(Workout workout) {
+        System.out.println("========================================");
         List<WorkoutExercise> workoutExercises = workout.getWorkoutExercises();
         for (int i = 0; i < workoutExercises.size(); i++) {
             System.out.printf("%d.%s\n", i + 1, workoutExercises.get(i).getExercise().getName());
         }
-        System.out.println("========================================");
+        System.out.print("========================================\nChoose exercise:");
     }
 
+    public void printExercises(List<Exercise> exercises) {
+        System.out.println("========================================");
+        for (int i = 0; i < exercises.size(); i++) {
+            System.out.printf("%d.%s\n", i + 1, exercises.get(i).getName());
+        }
+        System.out.print("========================================\nChoose exercise:");
+    }
+
+    public void printWorkout(Workout workout) {
+        System.out.println("========================================");
+        System.out.print("  " + workout.getStartedAt().format(DATE_TIME_FORMATTER) + " - ");
+        if (workout.getFinishedAt() != null) {
+            System.out.println(workout.getFinishedAt().format(DATE_TIME_FORMATTER));
+        } else {
+            System.out.println();
+        }
+        for (WorkoutExercise exercise : workout.getWorkoutExercises()) {
+            System.out.println("========================================");
+            System.out.println(exercise.getExercise().getName() + " | " + exercise.getExercise().getMuscleGroup());
+            for (ExerciseSet set : exercise.getSets()) {
+                printExerciseSet(set);
+            }
+        }
+    }
+
+    public void printExerciseSet(ExerciseSet exerciseSet) {
+        System.out.printf("%d)Repetitions:%d\n  ExtraWeight:%.2f\n  Notes:%s\n",
+                exerciseSet.getSetNumber(),
+                exerciseSet.getRepetitions(),
+                exerciseSet.getExtraWeight(),
+                exerciseSet.getNote());
+    }
+
+    public void printWorkouts(List<Workout> list) {
+        if (list.isEmpty()) {
+            System.err.println("Thera are no workouts to show!");
+            return;
+        }
+        System.out.println("""
+                ========================================
+                           WORKOUT HISTORY""");
+        for (Workout workout : list) {
+            printWorkout(workout);
+        }
+    }
+
+    public void printCurrentWorkout(Workout workout) {
+        System.out.println("""
+                ========================================
+                            CURRENT WORKOUT""");
+        printWorkout(workout);
+    }
+
+    public void printProgramEnding() {
+        System.out.println("Ending the program...");
+    }
+
+    public void printIncorrectNumber() {
+        System.err.println("Incorrect number!Try again");
+    }
+
+    public void printNoExcercisesFound() {
+        System.err.println("No exercises found!");
+    }
 }

@@ -1,4 +1,4 @@
-package com.mazur.model;
+package com.mazur.model.enums;
 
 public enum TrackingType {
     REPETITIONS,

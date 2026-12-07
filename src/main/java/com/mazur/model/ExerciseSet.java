@@ -6,23 +6,28 @@ public class ExerciseSet {
     private long id;
     private int setNumber;
     private int repetitions;
-    private BigDecimal extraWeight;
-    private String note;
+    private BigDecimal extraWeight = BigDecimal.ZERO;
+    private String note = "";
+
+    public ExerciseSet(long id, int setNumber, int repetitions, BigDecimal extraWeight, String note) {
+        this.id = id;
+        this.setNumber = setNumber;
+        this.repetitions = repetitions;
+        this.extraWeight = extraWeight;
+        this.note = note;
+    }
+
+    public ExerciseSet(int setNumber, int repetitions) {
+        this.setNumber = setNumber;
+        this.repetitions = repetitions;
+    }
 
     public long getId() {
         return id;
     }
 
-    public void setId(long id) {
-        this.id = id;
-    }
-
     public int getSetNumber() {
         return setNumber;
-    }
-
-    public void setSetNumber(int setNumber) {
-        this.setNumber = setNumber;
     }
 
     public int getRepetitions() {

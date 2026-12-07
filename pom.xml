@@ -7,7 +7,14 @@
     <groupId>com.mazur</groupId>
     <artifactId>PersonalFitnessTracker</artifactId>
     <version>1.0-SNAPSHOT</version>
-
+    <dependencies>
+        <!-- Source: https://mvnrepository.com/artifact/org.postgresql/postgresql -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.15</version>
+        </dependency>
+    </dependencies>
     <properties>
         <maven.compiler.source>27</maven.compiler.source>
         <maven.compiler.target>27</maven.compiler.target>
