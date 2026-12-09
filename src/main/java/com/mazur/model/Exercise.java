@@ -3,6 +3,8 @@ package com.mazur.model;
 import com.mazur.model.enums.MuscleGroup;
 import com.mazur.model.enums.TrackingType;
 
+import java.util.Objects;
+
 public class Exercise {
     private final long id;
     private final String name;
@@ -44,5 +46,17 @@ public class Exercise {
                 ", muscleType=" + muscleGroup +
                 ", trackingType=" + trackingType +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Exercise exercise = (Exercise) o;
+        return id == exercise.id && Objects.equals(name, exercise.name) && muscleGroup == exercise.muscleGroup && trackingType == exercise.trackingType;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, muscleGroup, trackingType);
     }
 }

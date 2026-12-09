@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class ExerciseSet {
     private long id;
-    private int setNumber;
+    private final int setNumber;
     private int repetitions;
     private BigDecimal extraWeight = BigDecimal.ZERO;
     private String note = "";
@@ -17,9 +17,10 @@ public class ExerciseSet {
         this.note = note;
     }
 
-    public ExerciseSet(int setNumber, int repetitions) {
+    public ExerciseSet(int setNumber, int repetitions, String note) {
         this.setNumber = setNumber;
         this.repetitions = repetitions;
+        this.note = note;
     }
 
     public long getId() {

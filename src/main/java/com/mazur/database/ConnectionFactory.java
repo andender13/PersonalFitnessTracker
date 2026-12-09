@@ -5,19 +5,29 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectionFactory {
-    private static final String URL = requireEnv("DB_URL");
-    private static final String USERNAME = requireEnv("DB_USER");
-    private static final String PASSWORD = requireEnv("DB_PASSWORD");
+    private final String url;
+    private final String username;
+    private final String password;
+
+    public ConnectionFactory() {
+        this(requireEnv("DB_URL"), requireEnv("DB_USER"), requireEnv("DB_PASSWORD"));
+    }
+
+    public ConnectionFactory(String url, String username, String password) {
+        this.url = url;
+        this.username = username;
+        this.password = password;
+    }
 
     private static String requireEnv(String name) {
         String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Environment variable " + name + "is not set!");
+        if (value == null || (value.isBlank() && !"DB_PASSWORD".equals(name))) {
+            throw new IllegalStateException("Environment variable " + name + " is not set!");
         }
         return value;
     }
 
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USERNAME, PASSWORD);
+        return DriverManager.getConnection(url, username, password);
     }
 }

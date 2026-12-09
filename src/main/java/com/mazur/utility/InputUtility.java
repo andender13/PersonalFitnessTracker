@@ -30,14 +30,29 @@ public class InputUtility {
     }
 
     public String getString() {
+        return scanner.nextLine().strip();
+    }
+
+    public String getNonBlankString() {
         while (true) {
-            String string = scanner.nextLine();
-            if (string.isBlank()) {
-                System.err.println("String is blank.Try again!");
-            } else {
+            String string = getString();
+            if (!string.isBlank()) {
                 return string;
             }
+            System.out.println("The string is blank!");
         }
     }
 
+    public boolean confirm(String string) {
+        while (true) {
+            System.out.print(string);
+            String choice = getString().strip();
+            if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("Yes")) {
+                return true;
+            } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("No")) {
+                return false;
+            }
+            System.out.println("Wrong answer!");
+        }
+    }
 }

@@ -31,7 +31,7 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
                 ORDER BY started_at, id
                 """;
         String sql2 = """
-                SELECT we.id, we.exercise_id, we.workout_id, e.name, e.muscle_group, e.tracking_type
+                SELECT we.id, we.exercise_id, we.workout_id, e.name, e.muscle_group, e.tracking_type, e.id
                 FROM workout_exercises we
                 INNER JOIN exercises e ON we.exercise_id = e.id
                 """;
@@ -66,12 +66,13 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
                     WorkoutExercise workoutExercise = new WorkoutExercise(
                             resultSet2.getLong("id"),
                             new Exercise(
+                                    resultSet2.getLong("exercise_id"),
                                     resultSet2.getString("name"),
                                     MuscleGroup.valueOf(resultSet2.getString("muscle_group")),
                                     TrackingType.valueOf(resultSet2.getString("tracking_type"))));
 
                     workoutExerciseMap.put(resultSet2.getLong("id"), workoutExercise);
-                    workoutMap.get(resultSet2.getLong("workout_id")).addWorkoutExercise(workoutExercise);
+                    workoutMap.get(resultSet2.getLong("workout_id")).addWorkoutExerciseFromDb(workoutExercise);
                 }
             }
 
@@ -105,20 +106,20 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
     @Override
     public Workout save(Workout workout) {
         String workoutSql = """
-            INSERT INTO workouts (comment, started_at, finished_at, status)
-            VALUES (?, ?, ?, ?)
-            """;
+                INSERT INTO workouts (comment, started_at, finished_at, status)
+                VALUES (?, ?, ?, ?)
+                """;
 
         String workoutExerciseSql = """
-            INSERT INTO workout_exercises (workout_id, exercise_id)
-            VALUES (?, ?)
-            """;
+                INSERT INTO workout_exercises (workout_id, exercise_id)
+                VALUES (?, ?)
+                """;
 
         String exerciseSetSql = """
-            INSERT INTO exercise_sets
-                (workout_exercise_id, set_number, repetitions, extra_weight, notes)
-            VALUES (?, ?, ?, ?, ?)
-            """;
+                INSERT INTO exercise_sets
+                    (workout_exercise_id, set_number, repetitions, extra_weight, notes)
+                VALUES (?, ?, ?, ?, ?)
+                """;
 
         try (Connection connection = connectionFactory.getConnection()) {
             connection.setAutoCommit(false);
@@ -144,7 +145,6 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
                     workoutId = getGeneratedId(statement);
                 }
 
-                // Создаём объект с ID, полученным из БД
                 Workout savedWorkout = new Workout(
                         workoutId,
                         workout.getComment(),
@@ -153,7 +153,6 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
                         workout.getStatus()
                 );
 
-                // 2. Сохраняем WorkoutExercise
                 for (WorkoutExercise workoutExercise : workout.getWorkoutExercises()) {
                     long workoutExerciseId;
 
@@ -172,7 +171,6 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
                             workoutExercise.getExercise()
                     );
 
-                    // 3. Сохраняем ExerciseSet
                     for (ExerciseSet exerciseSet : workoutExercise.getSets()) {
                         long exerciseSetId;
 
@@ -219,6 +217,7 @@ public class JDBCWorkoutRepository implements WorkoutRepository {
             throw new RuntimeException("Database connection error", e);
         }
     }
+
     private long getGeneratedId(PreparedStatement statement) throws SQLException {
         try (ResultSet resultSet = statement.getGeneratedKeys()) {
             if (resultSet.next()) {

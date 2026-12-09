@@ -1,6 +1,5 @@
 package com.mazur.controller;
 
-import com.mazur.model.Exercise;
 import com.mazur.service.ExerciseService;
 import com.mazur.ui.ConsoleUI;
 import com.mazur.utility.InputUtility;

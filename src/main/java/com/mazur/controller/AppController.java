@@ -1,6 +1,5 @@
 package com.mazur.controller;
 
-import com.mazur.model.Workout;
 import com.mazur.ui.ConsoleUI;
 import com.mazur.utility.InputUtility;
 
@@ -21,7 +20,7 @@ public class AppController {
         boolean isRunning = true;
         while (isRunning) {
             consoleUI.printMainMenu();
-            int choice = inputUtility.getInt();
+            int choice = inputUtility.getIntInRange(0, 2);
             switch (choice) {
                 case 1 -> workoutController.startWorkout();
                 case 2 -> workoutController.showWorkoutHistory();

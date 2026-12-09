@@ -5,9 +5,10 @@ import com.mazur.model.enums.WorkoutStatus;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Workout {
-    private  long id;
+    private long id;
     private String comment = "";
     private LocalDateTime startedAt = LocalDateTime.now();
     private LocalDateTime finishedAt;
@@ -74,6 +75,36 @@ public class Workout {
     }
 
     public void addWorkoutExercise(WorkoutExercise workoutExercise) {
+        Objects.requireNonNull(workoutExercise);
+        ensureInProgress();
+
         workoutExercises.add(workoutExercise);
+    }
+
+    public void addWorkoutExerciseFromDb(WorkoutExercise workoutExercise) {
+        Objects.requireNonNull(workoutExercise);
+        workoutExercises.add(workoutExercise);
+    }
+
+    public void deleteWorkoutExercise(WorkoutExercise workoutExercise) {
+        ensureInProgress();
+        Objects.requireNonNull(workoutExercise);
+
+        workoutExercises.remove(workoutExercise);
+    }
+
+    public boolean containsExercise(WorkoutExercise workoutExercise) {
+        ensureInProgress();
+        Objects.requireNonNull(workoutExercise);
+
+        return workoutExercises.contains(workoutExercise);
+    }
+
+    private void ensureInProgress() {
+        if (status != WorkoutStatus.IN_PROGRESS) {
+            throw new IllegalStateException(
+                    "Cannot modify completed workout"
+            );
+        }
     }
 }

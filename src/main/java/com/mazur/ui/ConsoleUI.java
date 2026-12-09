@@ -30,8 +30,10 @@ public class ConsoleUI {
                              CREATE WORKOUT
                 ========================================
                 1.Add exercise
-                2.Add set
-                3.Print workout
+                2.Delete exercise
+                3.Add set
+                4.Delete set
+                5.Print workout
                 
                 0.Exit
                 ========================================
@@ -53,11 +55,18 @@ public class ConsoleUI {
                 ========================================""");
     }
 
-    public void printAvailableExercisesInWorkout(Workout workout) {
+    public void printAvailableExercisesInWorkouts(List<WorkoutExercise> exercises) {
         System.out.println("========================================");
-        List<WorkoutExercise> workoutExercises = workout.getWorkoutExercises();
-        for (int i = 0; i < workoutExercises.size(); i++) {
-            System.out.printf("%d.%s\n", i + 1, workoutExercises.get(i).getExercise().getName());
+        for (int i = 0; i < exercises.size(); i++) {
+            System.out.printf("%d.%s\n", i + 1, exercises.get(i).getExercise().getName());
+        }
+        System.out.print("========================================\nChoose exercise:");
+    }
+
+    public void printAvailableExerciseSets(WorkoutExercise workoutExercise) {
+        System.out.println("========================================");
+        for (int i = 0; i < workoutExercise.getSets().size(); i++) {
+            System.out.printf("%d.%s\n", i + 1, workoutExercise.getSets().get(i).getRepetitions());
         }
         System.out.print("========================================\nChoose exercise:");
     }
@@ -72,12 +81,14 @@ public class ConsoleUI {
 
     public void printWorkout(Workout workout) {
         System.out.println("========================================");
+
         System.out.print("  " + workout.getStartedAt().format(DATE_TIME_FORMATTER) + " - ");
         if (workout.getFinishedAt() != null) {
             System.out.println(workout.getFinishedAt().format(DATE_TIME_FORMATTER));
         } else {
             System.out.println();
         }
+
         for (WorkoutExercise exercise : workout.getWorkoutExercises()) {
             System.out.println("========================================");
             System.out.println(exercise.getExercise().getName() + " | " + exercise.getExercise().getMuscleGroup());
@@ -100,6 +111,7 @@ public class ConsoleUI {
             System.err.println("Thera are no workouts to show!");
             return;
         }
+
         System.out.println("""
                 ========================================
                            WORKOUT HISTORY""");
@@ -123,7 +135,15 @@ public class ConsoleUI {
         System.err.println("Incorrect number!Try again");
     }
 
-    public void printNoExcercisesFound() {
+    public void printNoExercisesFound() {
         System.err.println("No exercises found!");
+    }
+
+    public void printNoSetsFound() {
+        System.err.println("No sets found!");
+    }
+
+    public void print(String line) {
+        System.out.println(line);
     }
 }
